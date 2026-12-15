@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'">
+<title>DOT TRACK | ローカル対戦</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="cpu.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="tunnel.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+  <header>DOT TRACK <small>LOCAL / CPU</small></header>
+  <div class="bar"><strong id="round">ROUND 01 / 04</strong><span id="score">YOU 0 : 0 CPU</span></div>
+  <h1 id="message" role="status">光ったコマを目で追おう。</h1>
+  <div class="board">
+    <canvas width="960" height="400" aria-label="コマを追うゲーム盤"></canvas>
+    <div id="veil"></div>
+  </div>
+  <div id="choices" aria-label="左から順に番号を選択"></div>
+  <p id="hint">最初に光るコマは1個。動きが止まったら、左から何番目かを選択。正解で1点。</p>
+  <div class="bar">
+    <label>難易度
+      <select id="level">
+        <option value="1">初級 · 3個</option>
+        <option value="4">中級 · 4個</option>
+        <option value="7">上級 · 4個＋視野制限</option>
+        <option value="10">超級 · 5個＋暗転</option>
+      </select>
+    </label>
+    <button id="next">スタート</button>
+  </div>
+  <label class="comfort"><input type="checkbox" id="comfort"> 視野制限・暗転なしで練習（動きは残ります）</label>
+  <footer>4ラウンド制。CPUも同じコマを追います。数字キーでも回答できます。<br>動きや暗転が苦手な方はプレイをお控えください。</footer>
+</main>
+</body>
+</html>
